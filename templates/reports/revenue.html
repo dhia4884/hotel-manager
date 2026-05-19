@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}تقرير الإيرادات - نظام إدارة الفندق{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <a href="{{ url_for('reports.reports_index') }}" class="text-blue-600 hover:text-blue-900">← العودة للتقارير</a>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6">
+    <h1 class="text-2xl font-bold mb-6">تقرير الإيرادات</h1>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+            datasets: [{
+                label: 'الإيرادات (ر.س)',
+                data: [12000, 15000, 13000, 17000, 15000, 18000],
+                backgroundColor: 'rgb(59, 130, 246)'
+            }]
+        }
+    });
+</script>
+{% endblock %}

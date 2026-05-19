@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}الحجوزات - نظام إدارة الفندق{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">الحجوزات</h1>
+    <a href="{{ url_for('reservations.reservations_new') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">حجز جديد</a>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="min-w-full">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">العميل</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الغرفة</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ الدخول</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ الخروج</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for reservation in reservations %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap">{{ reservation.guest.first_name }} {{ reservation.guest.last_name }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ reservation.room.room_number }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ reservation.check_in }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ reservation.check_out }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 py-1 rounded text-xs
+                        {% if reservation.status == 'confirmed' %}bg-blue-100 text-blue-800
+                        {% elif reservation.status == 'checked_in' %}bg-green-100 text-green-800
+                        {% elif reservation.status == 'checked_out' %}bg-gray-100 text-gray-800
+                        {% else %}bg-red-100 text-red-800{% endif %}">
+                        {{ reservation.status }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    {% if reservation.status == 'confirmed' %}
+                    <form action="{{ url_for('reservations.reservations_checkin', id=reservation.id) }}" method="POST" class="inline">
+                        <button type="submit" class="text-green-600 hover:text-green-900 ml-2">تسجيل دخول</button>
+                    </form>
+                    {% elif reservation.status == 'checked_in' %}
+                    <form action="{{ url_for('reservations.reservations_checkout', id=reservation.id) }}" method="POST" class="inline">
+                        <button type="submit" class="text-blue-600 hover:text-blue-900">تسجيل خروج</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

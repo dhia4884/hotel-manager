@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}العملاء - نظام إدارة الفندق{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold">العملاء</h1>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="min-w-full">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الاسم</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">البريد الإلكتروني</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الهاتف</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الجنسية</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for guest in guests %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap">{{ guest.first_name }} {{ guest.last_name }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ guest.email or '-' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ guest.phone or '-' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ guest.nationality or '-' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <a href="{{ url_for('guests.guests_detail', id=guest.id) }}" class="text-blue-600 hover:text-blue-900">عرض</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}الفواتير - نظام إدارة الفندق{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold">الفواتير والمدفوعات</h1>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="min-w-full">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">رقم الحجز</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المبلغ</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">طريقة الدفع</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ الدفع</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for bill in billing %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap">#{{ bill.reservation_id }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ bill.amount }} ر.س</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ bill.payment_method or '-' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 py-1 rounded text-xs
+                        {% if bill.payment_status == 'paid' %}bg-green-100 text-green-800
+                        {% elif bill.payment_status == 'pending' %}bg-yellow-100 text-yellow-800
+                        {% else %}bg-red-100 text-red-800{% endif %}">
+                        {{ bill.payment_status }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ bill.payment_date.strftime('%Y-%m-%d') if bill.payment_date else '-' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    {% if bill.payment_status == 'pending' %}
+                    <form action="{{ url_for('billing.billing_pay', id=bill.id) }}" method="POST" class="inline">
+                        <button type="submit" class="text-green-600 hover:text-green-900">تسجيل الدفع</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

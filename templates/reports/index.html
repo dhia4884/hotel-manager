@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}التقارير - نظام إدارة الفندق{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold">التقارير</h1>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a href="{{ url_for('reports.reports_revenue') }}" class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
+        <div class="text-3xl mb-4">💰</div>
+        <h2 class="text-xl font-bold mb-2">تقرير الإيرادات</h2>
+        <p class="text-gray-600">عرض الإيرادات الشهرية والسنوية</p>
+    </a>
+    <a href="{{ url_for('reports.reports_occupancy') }}" class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
+        <div class="text-3xl mb-4">📊</div>
+        <h2 class="text-xl font-bold mb-2">تقرير الإشغال</h2>
+        <p class="text-gray-600">نسبة إشغال الغرف والتحليل</p>
+    </a>
+    <div class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
+        <div class="text-3xl mb-4">👥</div>
+        <h2 class="text-xl font-bold mb-2">تقرير العملاء</h2>
+        <p class="text-gray-600">إحصائيات العملاء والإقامات</p>
+    </div>
+</div>
+{% endblock %}
