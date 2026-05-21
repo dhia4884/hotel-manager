@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}لوحة القيادة - نظام إدارة الفندق{% endblock %}
+{% block title %}Tableau de bord - Système de Gestion Hôtelière{% endblock %}
 
 {% block content %}
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
     <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center">
             <div class="text-3xl">🛏️</div>
-            <div class="mr-4">
-                <p class="text-gray-500">الغرف المتاحة</p>
+            <div class="ml-4">
+                <p class="text-gray-500">Chambres disponibles</p>
                 <p class="text-2xl font-bold">12</p>
             </div>
         </div>
@@ -16,8 +16,8 @@
     <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center">
             <div class="text-3xl">📅</div>
-            <div class="mr-4">
-                <p class="text-gray-500">حجوزات اليوم</p>
+            <div class="ml-4">
+                <p class="text-gray-500">Réservations du jour</p>
                 <p class="text-2xl font-bold">5</p>
             </div>
         </div>
@@ -25,17 +25,17 @@
     <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center">
             <div class="text-3xl">💰</div>
-            <div class="mr-4">
-                <p class="text-gray-500">الإيراد الشهري</p>
-                <p class="text-2xl font-bold">15,000 ر.س</p>
+            <div class="ml-4">
+                <p class="text-gray-500">Revenus mensuels</p>
+                <p class="text-2xl font-bold">15,000 DZD</p>
             </div>
         </div>
     </div>
     <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center">
             <div class="text-3xl">📊</div>
-            <div class="mr-4">
-                <p class="text-gray-500">نسبة الإشغال</p>
+            <div class="ml-4">
+                <p class="text-gray-500">Taux d'occupation</p>
                 <p class="text-2xl font-bold">75%</p>
             </div>
         </div>
@@ -44,11 +44,11 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-xl font-bold mb-4">الإيرادات الشهرية</h2>
+        <h2 class="text-xl font-bold mb-4">Revenus mensuels</h2>
         <canvas id="revenueChart"></canvas>
     </div>
     <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-xl font-bold mb-4">نسبة الإشغال</h2>
+        <h2 class="text-xl font-bold mb-4">Taux d'occupation</h2>
         <canvas id="occupancyChart"></canvas>
     </div>
 </div>
@@ -58,9 +58,9 @@
     new Chart(revenueCtx, {
         type: 'line',
         data: {
-            labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+            labels: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin'],
             datasets: [{
-                label: 'الإيرادات (ر.س)',
+                label: 'Revenus (DZD)',
                 data: [12000, 15000, 13000, 17000, 15000, 18000],
                 borderColor: 'rgb(59, 130, 246)',
                 tension: 0.1
@@ -72,7 +72,7 @@
     new Chart(occupancyCtx, {
         type: 'doughnut',
         data: {
-            labels: ['مشغول', 'متاح', 'صيانة'],
+            labels: ['Occupé', 'Disponible', 'Maintenance'],
             datasets: [{
                 data: [75, 20, 5],
                 backgroundColor: ['rgb(59, 130, 246)', 'rgb(34, 197, 94)', 'rgb(239, 68, 68)']

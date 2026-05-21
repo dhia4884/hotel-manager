@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}نظام إدارة الفندق{% endblock %}</title>
+    <title>{% block title %}Système de Gestion Hôtelière{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -12,17 +12,17 @@
     <nav class="bg-blue-600 text-white shadow-lg">
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex justify-between items-center h-16">
-                <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="flex items-center space-x-4">
                     <span class="text-2xl">🏨</span>
-                    <span class="font-bold text-xl">نظام إدارة الفندق</span>
+                    <span class="font-bold text-xl">Système de Gestion Hôtelière</span>
                 </div>
-                <div class="flex items-center space-x-4 space-x-reverse">
-                    <a href="{{ url_for('dashboard.dashboard') }}" class="hover:bg-blue-700 px-3 py-2 rounded">لوحة القيادة</a>
-                    <a href="{{ url_for('rooms.rooms_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">الغرف</a>
-                    <a href="{{ url_for('reservations.reservations_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">الحجوزات</a>
-                    <a href="{{ url_for('guests.guests_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">العملاء</a>
-                    <a href="{{ url_for('billing.billing_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">الفواتير</a>
-                    <a href="{{ url_for('reports.reports_index') }}" class="hover:bg-blue-700 px-3 py-2 rounded">التقارير</a>
+                <div class="flex items-center space-x-4">
+                    <a href="{{ url_for('dashboard.dashboard') }}" class="hover:bg-blue-700 px-3 py-2 rounded">Tableau de bord</a>
+                    <a href="{{ url_for('rooms.rooms_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">Chambres</a>
+                    <a href="{{ url_for('reservations.reservations_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">Réservations</a>
+                    <a href="{{ url_for('guests.guests_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">Clients</a>
+                    <a href="{{ url_for('billing.billing_list') }}" class="hover:bg-blue-700 px-3 py-2 rounded">Factures</a>
+                    <a href="{{ url_for('reports.reports_index') }}" class="hover:bg-blue-700 px-3 py-2 rounded">Rapports</a>
                 </div>
             </div>
         </div>
@@ -34,7 +34,7 @@
 
     <footer class="bg-gray-800 text-white py-4 mt-8">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <p>© 2024 نظام إدارة الفندق</p>
+            <p>© 2024 Système de Gestion Hôtelière</p>
         </div>
     </footer>
 </body>

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier la réservation - Système de Gestion Hôtelière{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold mb-6">Modifier la réservation #{{ reservation.id }}</h1>
+    
+    <form method="POST" class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-semibold mb-4">Informations du client</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div>
+                <label class="block text-gray-700 mb-2">Prénom</label>
+                <input type="text" name="first_name" value="{{ reservation.guest.first_name }}" required class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Nom de famille</label>
+                <input type="text" name="last_name" value="{{ reservation.guest.last_name }}" required class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Email</label>
+                <input type="email" name="email" value="{{ reservation.guest.email or '' }}" class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Téléphone</label>
+                <input type="tel" name="phone" value="{{ reservation.guest.phone or '' }}" class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Nationalité</label>
+                <input type="text" name="nationality" value="{{ reservation.guest.nationality or '' }}" class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Type de document</label>
+                <select name="document_type" class="w-full border rounded px-3 py-2">
+                    <option value="">Sélectionner...</option>
+                    <option value="Passeport" {% if reservation.guest.document_type == 'Passeport' %}selected{% endif %}>Passeport</option>
+                    <option value="Carte d'identité" {% if reservation.guest.document_type == 'Carte d\'identité' %}selected{% endif %}>Carte d'identité</option>
+                    <option value="Permis de conduire" {% if reservation.guest.document_type == 'Permis de conduire' %}selected{% endif %}>Permis de conduire</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Numéro de document</label>
+                <input type="text" name="document_number" value="{{ reservation.guest.document_number or '' }}" class="w-full border rounded px-3 py-2">
+            </div>
+        </div>
+
+        <h2 class="text-lg font-semibold mb-4">Informations de réservation</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-gray-700 mb-2">Chambre</label>
+                <select name="room_id" required class="w-full border rounded px-3 py-2">
+                    {% for room in rooms %}
+                    <option value="{{ room.id }}" {% if room.id == reservation.room_id %}selected{% endif %}>{{ room.room_number }} - {{ room.room_type }} ({{ room.price_per_night }} DZD)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Date d'arrivée</label>
+                <input type="date" name="check_in" value="{{ reservation.check_in }}" required class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Date de départ</label>
+                <input type="date" name="check_out" value="{{ reservation.check_out }}" required class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Nombre d'adultes</label>
+                <input type="number" name="adults" value="{{ reservation.adults }}" min="1" required class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Nombre d'enfants</label>
+                <input type="number" name="children" value="{{ reservation.children }}" min="0" class="w-full border rounded px-3 py-2">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Total (DZD)</label>
+                <input type="number" name="total_price" value="{{ reservation.total_price }}" required class="w-full border rounded px-3 py-2">
+            </div>
+        </div>
+        <div class="mt-4">
+            <label class="block text-gray-700 mb-2">Notes</label>
+            <textarea name="notes" rows="3" class="w-full border rounded px-3 py-2">{{ reservation.notes or '' }}</textarea>
+        </div>
+        <div class="mt-6">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Mettre à jour</button>
+            <a href="{{ url_for('reservations.reservations_list') }}" class="ml-4 text-gray-600 hover:text-gray-800">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

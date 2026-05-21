@@ -1,34 +1,34 @@
-# نظام إدارة الفندق
+# Système de Gestion Hôtelière
 
-تطبيق ويب محلي لإدارة الفندق يعمل على localhost:5000
+Application web locale pour la gestion hôtelière fonctionnant sur localhost:5000
 
-## التثبيت
+## Installation
 
-1. تثبيت المكتبات المطلوبة:
+1. Installer les bibliothèques requises:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. تشغيل التطبيق:
+2. Lancer l'application:
 ```bash
 python app.py
 ```
 
-3. فتح المتصفح على:
+3. Ouvrir le navigateur sur:
 ```
 http://localhost:5000
 ```
 
-## الميزات
+## Fonctionnalités
 
-- لوحة القيادة مع إحصائيات مباشرة
-- إدارة الغرف
-- نظام الحجوزات
-- إدارة العملاء
-- الفواتير والمدفوعات
-- التقارير
+- Tableau de bord avec statistiques en temps réel
+- Gestion des chambres
+- Système de réservations
+- Gestion des clients
+- Factures et paiements
+- Rapports
 
-## التقنيات المستخدمة
+## Technologies utilisées
 
 - Python + Flask
 - SQLite + SQLAlchemy

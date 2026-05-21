@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 
-{% block title %}الحجوزات - نظام إدارة الفندق{% endblock %}
+{% block title %}Réservations - Système de Gestion Hôtelière{% endblock %}
 
 {% block content %}
 <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold">الحجوزات</h1>
-    <a href="{{ url_for('reservations.reservations_new') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">حجز جديد</a>
+    <h1 class="text-2xl font-bold">Réservations</h1>
+    <a href="{{ url_for('reservations.reservations_new') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Nouvelle réservation</a>
 </div>
 
 <div class="bg-white rounded-lg shadow overflow-hidden">
     <table class="min-w-full">
         <thead class="bg-gray-50">
             <tr>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">العميل</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الغرفة</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ الدخول</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ الخروج</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Client</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Chambre</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date d'arrivée</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date de départ</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -39,13 +39,17 @@
                 <td class="px-6 py-4 whitespace-nowrap">
                     {% if reservation.status == 'confirmed' %}
                     <form action="{{ url_for('reservations.reservations_checkin', id=reservation.id) }}" method="POST" class="inline">
-                        <button type="submit" class="text-green-600 hover:text-green-900 ml-2">تسجيل دخول</button>
+                        <button type="submit" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 ml-2">Enregistrer l'arrivée</button>
                     </form>
                     {% elif reservation.status == 'checked_in' %}
                     <form action="{{ url_for('reservations.reservations_checkout', id=reservation.id) }}" method="POST" class="inline">
-                        <button type="submit" class="text-blue-600 hover:text-blue-900">تسجيل خروج</button>
+                        <button type="submit" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">Enregistrer le départ</button>
                     </form>
                     {% endif %}
+                    <a href="{{ url_for('reservations.reservations_edit', id=reservation.id) }}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 ml-2 inline-block">Modifier</a>
+                    <form action="{{ url_for('reservations.reservations_delete', id=reservation.id) }}" method="POST" class="inline">
+                        <button type="submit" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 ml-2">Supprimer</button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}

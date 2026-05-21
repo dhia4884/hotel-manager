@@ -61,3 +61,41 @@ def reservations_checkout(id):
     room.status = 'cleaning'
     db.session.commit()
     return redirect(url_for('reservations.reservations_list'))
+
+@reservations_bp.route('/reservations/<int:id>/edit', methods=['GET', 'POST'])
+def reservations_edit(id):
+    reservation = Reservation.query.get_or_404(id)
+    if request.method == 'POST':
+        reservation.room_id = int(request.form['room_id'])
+        reservation.check_in = datetime.strptime(request.form['check_in'], '%Y-%m-%d').date()
+        reservation.check_out = datetime.strptime(request.form['check_out'], '%Y-%m-%d').date()
+        reservation.adults = int(request.form['adults'])
+        reservation.children = int(request.form.get('children', 0))
+        reservation.total_price = float(request.form['total_price'])
+        reservation.notes = request.form.get('notes')
+        
+        # Update guest information
+        reservation.guest.first_name = request.form['first_name']
+        reservation.guest.last_name = request.form['last_name']
+        reservation.guest.email = request.form.get('email')
+        reservation.guest.phone = request.form.get('phone')
+        reservation.guest.nationality = request.form.get('nationality')
+        reservation.guest.document_type = request.form.get('document_type')
+        reservation.guest.document_number = request.form.get('document_number')
+        
+        db.session.commit()
+        return redirect(url_for('reservations.reservations_list'))
+    
+    rooms = Room.query.all()
+    return render_template('reservations/edit.html', reservation=reservation, rooms=rooms)
+
+@reservations_bp.route('/reservations/<int:id>/delete', methods=['POST'])
+def reservations_delete(id):
+    reservation = Reservation.query.get_or_404(id)
+    # If reservation is checked in, free up the room
+    if reservation.status == 'checked_in':
+        room = Room.query.get(reservation.room_id)
+        room.status = 'cleaning'
+    db.session.delete(reservation)
+    db.session.commit()
+    return redirect(url_for('reservations.reservations_list'))
